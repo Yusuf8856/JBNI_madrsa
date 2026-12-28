@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Staff sign in{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<section class="portal-hero"><div class="container"><span class="eyebrow eyebrow-green">Staff access</span><h1>Sign in to manage results</h1><p>Use your staff account to manage students, examinations, and marksheets.</p></div></section>
+<section class="container portal-section">
+    <form class="portal-form" method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}
+            <div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="field-error">{{ field.errors }}</div>{% endif %}</div>
+        {% endfor %}
+        <button class="button button-dark" type="submit">Sign in</button>
+    </form>
+</section>
+{% endblock %}

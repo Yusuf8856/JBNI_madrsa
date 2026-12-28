@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Verify result{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<section class="portal-hero"><div class="container"><span class="eyebrow eyebrow-green">Official verification</span><h1>Result verified</h1><p>This record matches a result published by {{ school.name }}.</p></div></section>
+<section class="container portal-section"><div class="public-result verification-card">
+    <span class="status-pill status-pass">Verified</span>
+    <h2>{{ student.full_name }}</h2>
+    <p>{{ examination.name }} · {{ examination.school_class }} · {{ examination.academic_session }}</p>
+    <div class="result-summary">
+        <div><span>Enrollment</span><strong>{{ student.admission_number }}</strong></div>
+        <div><span>Marks</span><strong>{{ result.total_obtained|floatformat:2 }} / {{ result.total_maximum|floatformat:2 }}</strong></div>
+        <div><span>Percentage</span><strong>{{ result.percentage|floatformat:2 }}%</strong></div>
+        <div><span>Result</span><strong>{{ result.status }}</strong></div>
+    </div>
+</div></section>
+{% endblock %}

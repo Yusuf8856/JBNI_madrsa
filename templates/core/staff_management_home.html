@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}School management{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<section class="portal-hero">
+    <div class="container">
+        <span class="eyebrow eyebrow-green">Staff tools</span>
+        <h1>School management</h1>
+        <p>Create and update school records here without opening Django administration.</p>
+    </div>
+</section>
+<section class="container portal-section">
+    <div class="management-links management-sections">
+        {% for item in sections %}
+            <a href="{% url 'staff_manage' item.slug %}">{{ item.title }} <span>{{ item.description }}</span></a>
+        {% endfor %}
+    </div>
+    <div class="button-row dashboard-buttons">
+        <a class="button button-outline" href="{% url 'results_dashboard' %}">Back to results dashboard</a>
+    </div>
+</section>
+{% endblock %}

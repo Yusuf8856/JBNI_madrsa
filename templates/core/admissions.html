@@ -1,0 +1,6 @@
+{% extends "core/base.html" %}
+{% block title %}Admissions{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow eyebrow-green">Join our community</span><h1>Admissions</h1><p>We would be happy to help you find the right program and understand how to apply.</p></div></section>
+<section class="section-pad"><div class="container admissions-layout"><div><span class="eyebrow eyebrow-green">How to get started</span><h2>Take the next step</h2><p class="lead">Our admissions team can guide you through program options and enrollment.</p><a class="button button-dark" href="{% url 'contact' %}">Ask about admissions <span aria-hidden="true">→</span></a></div><ol class="steps"><li><span>01</span><div><h3>Get in touch</h3><p>Tell us about the learner and the program you are interested in.</p></div></li><li><span>02</span><div><h3>Discuss your options</h3><p>We will help you understand suitable classes, schedules, and any requirements.</p></div></li><li><span>03</span><div><h3>Complete enrollment</h3><p>Our team will explain the next steps and any information you need to provide.</p></div></li></ol></div></section>
+{% endblock %}

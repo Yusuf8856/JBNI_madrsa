@@ -1,0 +1,103 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn about our madarsa, educational programs, and admissions.">
+    <title>{% block title %}Madarsa{% endblock %} | Madarsa</title>
+    <link rel="stylesheet" href="{% static 'core/site.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if user.is_authenticated and user.is_staff and request.path|slice:":7" == "/staff/" %}
+        <header class="workspace-topbar no-print">
+            <a class="workspace-brand" href="{% url 'results_dashboard' %}">
+                <img src="{% static 'core/madarsa-logo.png' %}" alt="">
+                <span><strong>Result Management</strong><small>Academic administration</small></span>
+            </a>
+            <div class="workspace-account">
+                <span class="workspace-private"><span aria-hidden="true"></span> Private workspace</span>
+                <span class="workspace-avatar" aria-label="Signed in as {{ request.user.username }}">{{ request.user.username|first|upper }}</span>
+                <form action="{% url 'staff_logout' %}" method="post">{% csrf_token %}<button type="submit">Sign out</button></form>
+            </div>
+        </header>
+        <div class="workspace-layout">
+            <aside class="workspace-sidebar no-print">
+                <p class="workspace-label">Workspace</p>
+                <nav class="workspace-nav" aria-label="Staff workspace">
+                    <a class="workspace-link {% if request.resolver_match.url_name == 'class_marks_entry' or request.resolver_match.url_name == 'student_marks_entry' %}is-active{% endif %}" href="{% url 'class_marks_entry' %}"><span aria-hidden="true">＋</span>Create marksheet</a>
+                    <a class="workspace-link {% if request.resolver_match.url_name == 'staff_manage' or request.resolver_match.url_name == 'staff_manage_edit' %}{% if request.resolver_match.kwargs.section == 'students' %}is-active{% endif %}{% endif %}" href="{% url 'staff_manage' 'students' %}"><span aria-hidden="true">▤</span>Student records</a>
+                    <a class="workspace-link {% if request.resolver_match.url_name == 'staff_manage' and request.resolver_match.kwargs.section == 'school-settings' %}is-active{% endif %}" href="{% url 'staff_manage' 'school-settings' %}"><span aria-hidden="true">⚙</span>School settings</a>
+                    <a class="workspace-link {% if request.resolver_match.url_name == 'results_dashboard' %}is-active{% endif %}" href="{% url 'results_dashboard' %}"><span aria-hidden="true">▦</span>Results dashboard</a>
+                </nav>
+                <div class="workspace-data-note">
+                    <strong>School database</strong>
+                    <p>Student records and results are saved to your school database.</p>
+                </div>
+            </aside>
+            <main class="workspace-main">
+    {% else %}
+    <header class="site-header">
+        <div class="container header-main">
+            <a class="school-brand" href="{% url 'home' %}" aria-label="Jamiatul-Banat Noorul Islam home">
+                <img class="school-logo" src="{% static 'core/madarsa-logo.png' %}" alt="">
+                <span class="school-name">
+                    <span class="brand-urdu" lang="ur" dir="rtl">جامعۃ البنات نور الاسلام</span>
+                    <span class="brand-title">Jamiatul-Banat Noorul Islam</span>
+                </span>
+            </a>
+            <div class="header-contact">
+                <span class="contact-heading">Visit our campus</span>
+                <address>At Madarsa Road, Islamia Mohalla, Badi Bazar,<br>Islam Manjhil, Gopalganj, Bihar</address>
+                <a class="header-phone" href="tel:+917079971585"><span aria-hidden="true">☎</span> +91 70799 71585</a>
+            </div>
+        </div>
+        <div class="nav-band">
+            <div class="container">
+                <nav aria-label="Main navigation">
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'about' %}">About</a>
+                    <a href="{% url 'programs' %}">Programs</a>
+                    <a href="{% url 'admissions' %}">Admissions</a>
+                    <a href="{% url 'result_search' %}">Results</a>
+                    {% if not user.is_authenticated or not user.is_staff %}<a href="{% url 'staff_login' %}">Staff login</a>{% endif %}
+                    {% if user.is_authenticated and user.is_staff %}
+                        <a href="{% url 'results_dashboard' %}">Dashboard</a>
+                    {% endif %}
+                    <a class="nav-contact" href="{% url 'contact' %}">Contact us <span aria-hidden="true">→</span></a>
+                </nav>
+            </div>
+        </div>
+    </header>
+        <main>
+    {% endif %}
+        {% if messages %}
+            <div class="container message-list" aria-live="polite">
+                {% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if user.is_authenticated and user.is_staff and request.path|slice:":7" == "/staff/" %}
+        </div>
+    {% else %}
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-school">
+                <a class="footer-school-name" href="{% url 'home' %}">Jamiatul-Banat Noorul Islam</a>
+                <address>At Madarsa Road, Islamia Mohalla, Badi Bazar, Islam Manjhil,<br>Gopalganj, Bihar</address>
+                <a href="tel:+917079971585">Phone: 7079971585</a>
+            </div>
+            <div class="footer-links"><a href="{% url 'programs' %}">Programs</a><a href="{% url 'admissions' %}">Admissions</a><a href="{% url 'contact' %}">Contact</a></div>
+            <small>© {% now "Y" %} Jamiatul-Banat Noorul Islam. All rights reserved.</small>
+        </div>
+    </footer>
+    {% endif %}
+    {% if request.resolver_match.url_name == "marksheet_preview" or request.resolver_match.url_name == "class_marksheets_preview" %}
+        <script src="{% static 'core/urdu-bilingual.js' %}" defer></script>
+    {% endif %}
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

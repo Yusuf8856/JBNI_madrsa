@@ -1,0 +1,110 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero home-hero">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <span class="eyebrow">Jamiatul-Banat Noorul Islam</span>
+            <h1>Knowledge rooted in faith. <em>Character for life.</em></h1>
+            <p>Discover a learning community where religious study, academic growth, and good character belong together.</p>
+            <div class="button-row">
+                <a class="button button-light" href="{% url 'programs' %}">Explore our courses <span aria-hidden="true">→</span></a>
+                <a class="text-link text-link-light" href="{% url 'admissions' %}">Admissions information</a>
+            </div>
+            <div class="hero-note"><span class="hero-note-mark" aria-hidden="true">✦</span><span>Learning with purpose<br><strong>Growing together</strong></span></div>
+        </div>
+        <div class="hero-art" aria-label="School identity and learning values">
+            <div class="hero-arch">
+                <div class="hero-seal">
+                    <img src="{% static 'core/madarsa-logo.png' %}" alt="">
+                    <span class="hero-seal-urdu" lang="ur" dir="rtl">جامعۃ البنات نور الاسلام</span>
+                    <span class="hero-seal-rule"></span>
+                    <span class="hero-seal-caption">Knowledge · Faith · Character</span>
+                </div>
+            </div>
+            <div class="hero-float hero-float-top"><span>01</span><strong>Qur'anic learning</strong></div>
+            <div class="hero-float hero-float-bottom"><span>02</span><strong>Academic growth</strong></div>
+            <span class="hero-dot dot-one"></span><span class="hero-dot dot-two"></span>
+        </div>
+    </div>
+</section>
+
+<nav class="quick-access" aria-label="Explore the school">
+    <div class="container quick-access-grid">
+        <a href="{% url 'programs' %}"><span class="quick-access-icon" aria-hidden="true">✦</span><span><small>Learning</small><strong>Courses &amp; departments</strong></span><span class="quick-arrow" aria-hidden="true">↗</span></a>
+        <a href="{% url 'admissions' %}"><span class="quick-access-icon" aria-hidden="true">＋</span><span><small>Join us</small><strong>Admissions guide</strong></span><span class="quick-arrow" aria-hidden="true">↗</span></a>
+        <a href="{% url 'result_search' %}"><span class="quick-access-icon" aria-hidden="true">▤</span><span><small>Student portal</small><strong>Check examination results</strong></span><span class="quick-arrow" aria-hidden="true">↗</span></a>
+        <a href="{% url 'contact' %}"><span class="quick-access-icon" aria-hidden="true">⌖</span><span><small>We are here to help</small><strong>Contact the school</strong></span><span class="quick-arrow" aria-hidden="true">↗</span></a>
+    </div>
+</nav>
+
+<section class="home-about section-pad">
+    <div class="container home-about-grid">
+        <div class="home-about-heading">
+            <span class="eyebrow eyebrow-green">Welcome to our madarsa</span>
+            <h2>A place for knowledge, values, and growth.</h2>
+            <a class="text-link" href="{% url 'about' %}">Discover our approach <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-about-copy">
+            <p class="lead">Learning is more than a lesson; it is a journey of understanding and character.</p>
+            <p>We aim to provide a respectful, supportive environment where learners build knowledge, confidence, and responsibility. Explore our departments, learn about admissions, or speak with our team about the right next step.</p>
+            <div class="about-signature"><span class="about-signature-icon" aria-hidden="true">✦</span><span>Jamiatul-Banat Noorul Islam<small>Gopalganj, Bihar</small></span></div>
+        </div>
+    </div>
+</section>
+
+<section class="department-section section-pad">
+    <div class="container">
+        <div class="section-heading department-heading">
+            <div><span class="eyebrow eyebrow-green">Explore learning</span><h2>Courses &amp; departments</h2><p>Find a learning path that matches your interests and goals.</p></div>
+            <a class="text-link" href="{% url 'programs' %}">View all courses <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="department-grid">
+            {% for program in programs %}
+                <article class="department-card">
+                    <span class="department-index">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+                    <span class="department-mark" aria-hidden="true">✦</span>
+                    <h3>{{ program.name }}</h3>
+                    <p>{{ program.description }}</p>
+                    {% if program.duration %}<span class="department-meta">{{ program.duration }}</span>{% endif %}
+                </article>
+            {% empty %}
+                <p class="empty-state">Course information is being prepared. Contact us to learn about current programs.</p>
+            {% endfor %}
+        </div>
+        <div class="department-foot"><span>More details about program levels and enrollment are available from our school team.</span><a class="text-link" href="{% url 'contact' %}">Ask a question <span aria-hidden="true">→</span></a></div>
+    </div>
+</section>
+
+<section class="learning-values section-pad">
+    <div class="container">
+        <div class="values-intro"><span class="eyebrow">A thoughtful approach</span><h2>Learning that shapes the whole person.</h2><p>We bring knowledge and care together in a community built around learning.</p></div>
+        <div class="learning-values-grid">
+            <article><span class="values-number">01</span><span class="values-icon" aria-hidden="true">✧</span><h3>Faith &amp; understanding</h3><p>Encouraging thoughtful learning and a meaningful connection with religious knowledge.</p></article>
+            <article><span class="values-number">02</span><span class="values-icon" aria-hidden="true">◇</span><h3>Knowledge &amp; discovery</h3><p>Supporting curiosity, academic progress, and a lifelong love of learning.</p></article>
+            <article><span class="values-number">03</span><span class="values-icon" aria-hidden="true">♡</span><h3>Character &amp; community</h3><p>Practicing respect, responsibility, kindness, and care for one another.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="notice-section section-pad">
+    <div class="container notice-grid home-notice-grid">
+        <div class="notice-intro"><span class="eyebrow eyebrow-green">From our school</span><h2>Announcements &amp; updates</h2><p>Keep up with the latest school notices and important information.</p><a class="text-link" href="{% url 'contact' %}">Ask us for details <span aria-hidden="true">→</span></a></div>
+        <div class="notice-list">
+            {% for notice in notices %}
+                <article class="notice-item"><time datetime="{{ notice.published_at|date:'c' }}">{{ notice.published_at|date:"M j, Y" }}</time><div><h3>{{ notice.title }}</h3><p>{{ notice.body|truncatewords:22 }}</p></div><span class="notice-arrow" aria-hidden="true">↗</span></article>
+            {% empty %}
+                <p class="empty-state">There are no announcements at the moment. Please check back for updates.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="home-admissions">
+    <div class="container home-admissions-inner">
+        <div><span class="eyebrow">Your next step</span><h2>Start a conversation with us.</h2><p>Our team can help you explore courses and understand the admissions process.</p></div>
+        <div class="home-admissions-actions"><a class="button button-light" href="{% url 'admissions' %}">Admissions guide <span aria-hidden="true">→</span></a><a class="home-results-link" href="{% url 'result_search' %}">Looking for a result? <span aria-hidden="true">↗</span></a></div>
+    </div>
+</section>
+{% endblock %}

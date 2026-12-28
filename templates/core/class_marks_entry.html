@@ -1,0 +1,50 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Class marks entry{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<section class="portal-hero"><div class="container"><span class="eyebrow eyebrow-green">Examination management</span><h1>Class marks entry</h1><p>Enter scholastic and co-scholastic marks in one validated class register.</p></div></section>
+<section class="container portal-section">
+    <div class="management-panel">
+        <form method="get" class="exam-filter">
+            <label for="marks-exam">Choose an examination</label>
+            <select id="marks-exam" name="examination" onchange="this.form.submit()">
+                <option value="">Select examination</option>
+                {% for examination in examinations %}<option value="{{ examination.pk }}" {% if selected_exam.pk == examination.pk %}selected{% endif %}>{{ examination.name }} · {{ examination.school_class }} · {{ examination.academic_session }}</option>{% endfor %}
+            </select>
+        </form>
+        {% if selected_exam %}
+            <p class="muted-copy">{{ selected_exam.school_class }} · {{ selected_exam.academic_session }}. Leave a cell blank to clear a mark; use the absent checkbox for an absent student.</p>
+            {% if not examination_subjects %}<p class="empty-state">Add subjects and their maximum/passing marks in <a href="{% url 'staff_manage_edit' 'examinations' selected_exam.pk %}">examination settings</a>.</p>
+            {% elif not students %}<p class="empty-state">No active students are enrolled in this class and academic session.</p>
+            {% else %}
+                <form method="post">
+                    {% csrf_token %}<input type="hidden" name="examination" value="{{ selected_exam.pk }}">
+                    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+                    <div class="table-wrap marks-grid-wrap"><table class="data-table marks-grid">
+                        <thead><tr><th>Student</th><th>Roll / section</th>{% for subject in examination_subjects %}<th>{{ subject.subject.name }}<small>{% if subject.category == "scholastic" %}Scholastic{% else %}Co-scholastic{% endif %}<br>{{ subject.maximum_marks }} max · {{ subject.passing_marks }} pass</small></th>{% endfor %}</tr></thead>
+                        <tbody>
+                            {% for row in form.grid_rows %}
+                                <tr>
+                                    <td><strong>{{ row.student.full_name }}</strong><small>{{ row.student.admission_number }}</small></td>
+                                    <td>{{ row.student.roll_number }} · {{ row.student.school_section.name }}</td>
+                                    {% for cell in row.cells %}
+                                        <td class="mark-cell">
+                                            {{ cell.mark }}
+                                            {% if cell.mark.errors %}<div class="field-error">{{ cell.mark.errors }}</div>{% endif %}
+                                            <label class="absent-check">{{ cell.absent }} Absent</label>
+                                        </td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table></div>
+                    <div class="button-row dashboard-buttons"><button class="button button-dark" type="submit">Save marks</button><a class="button button-outline" href="{% url 'results_dashboard' %}">Back to dashboard</a></div>
+                </form>
+            {% endif %}
+        {% else %}
+            <p class="empty-state">Choose an examination to load its subject and student register.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

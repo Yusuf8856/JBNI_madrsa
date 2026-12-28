@@ -1,0 +1,287 @@
+.workspace-topbar { position: relative; z-index: 2; display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 20px; padding: 7px 22px; border-bottom: 1px solid #e2e9e6; background: #fff; }
+.workspace-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.workspace-brand img { width: 34px; height: 34px; object-fit: contain; }
+.workspace-brand > span { display: grid; line-height: 1.25; }
+.workspace-brand strong { color: var(--ink); font-size: 13px; }
+.workspace-brand small { color: var(--muted); font-size: 10px; }
+.workspace-account { display: flex; align-items: center; gap: 15px; }
+.workspace-private { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; }
+.workspace-private > span { width: 7px; height: 7px; border-radius: 50%; background: #329568; }
+.workspace-avatar { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: var(--green-dark); background: #e8f2ed; font-size: 10px; font-weight: 700; }
+.workspace-account form { margin: 0; }
+.workspace-account button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--green-dark); background: white; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.workspace-layout { display: grid; min-height: calc(100vh - 58px); grid-template-columns: 210px minmax(0, 1fr); }
+.workspace-sidebar { position: sticky; top: 0; display: flex; height: calc(100vh - 58px); flex-direction: column; padding: 22px 12px 14px; border-right: 1px solid #e2e9e6; background: #fff; }
+.workspace-label { margin: 0 8px 12px; color: #899a92; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.workspace-nav { display: grid; align-content: start; gap: 5px; min-height: 0; color: var(--ink); }
+.workspace-nav .workspace-link { display: flex; min-height: 42px; align-items: center; gap: 10px; padding: 0 10px; border-radius: 5px; color: #475a52; font-size: 11px; font-weight: 600; }
+.workspace-nav .workspace-link > span { width: 18px; color: #71847a; font-size: 14px; text-align: center; }
+.workspace-nav .workspace-link:hover, .workspace-nav .workspace-link.is-active { color: var(--green-dark); background: #e5f2ed; }
+.workspace-nav .workspace-link.is-active > span { color: var(--green); }
+.workspace-data-note { margin-top: auto; padding: 12px; border: 1px solid #e0ebe5; border-radius: 6px; background: #f4f8f6; }
+.workspace-data-note strong { color: var(--green-dark); font-size: 10px; }
+.workspace-data-note p { margin: 5px 0 0; color: var(--muted); font-size: 9px; line-height: 1.55; }
+.workspace-main { min-width: 0; background: #f3f7f6; }
+.workspace-main .container { width: min(100%, 1600px); padding-inline: clamp(18px, 3vw, 42px); }
+.workspace-main .portal-hero { padding-block: 26px 22px; border-bottom: 0; background: transparent; }
+.workspace-main .portal-hero h1 { margin: 5px 0; font-family: "DM Sans", sans-serif; font-size: clamp(25px, 3vw, 34px); font-weight: 700; letter-spacing: -.04em; }
+.workspace-main .portal-hero p { font-size: 12px; }
+.workspace-main .portal-section { padding-block: 18px 42px; }
+.workspace-main .stat-card, .workspace-main .management-panel, .workspace-main .results-panel { border-radius: 9px; box-shadow: 0 2px 8px rgba(24, 62, 50, .045); }
+.workspace-main .stat-card { min-height: 112px; border-top-width: 2px; }
+.workspace-main .stat-card strong { font-family: "DM Sans", sans-serif; font-size: 30px; font-weight: 700; }
+.workspace-main .management-panel, .workspace-main .results-panel { border-color: #e3eae7; }
+.workspace-main .management-panel h2, .workspace-main .results-panel h2 { font-family: "DM Sans", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+.workspace-main .management-links a { border-radius: 5px; }
+.workspace-main .data-table th, .workspace-main .data-table td { padding-block: 9px; }
+.workspace-main .button { min-height: 40px; border-radius: 5px; font-size: 11px; }
+.dashboard-heading .button-row { flex-wrap: wrap; }
+.workspace-main .message-list { width: min(100%, 1600px); padding: 12px clamp(18px, 3vw, 42px) 0; }
+.marksheet-workspace { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: 18px; }
+.marksheet-editor-column { display: grid; min-width: 0; gap: 14px; }
+.marksheet-editor-column .management-panel { padding: 18px; }
+.editor-panel-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.editor-icon { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 6px; color: var(--green); background: #e5f2ed; font-size: 14px; }
+.workspace-main .editor-panel-heading h2 { margin: 0; font-size: 15px; }
+.editor-panel-heading p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+.student-details-panel { position: relative; padding-right: 105px !important; }
+.student-details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 0; }
+.student-details-grid > div { min-width: 0; }
+.student-details-grid dt { color: var(--muted); font-size: 9px; }
+.student-details-grid dd { margin: 2px 0 0; color: var(--ink); font-size: 11px; font-weight: 600; overflow-wrap: anywhere; }
+.editor-student-photo { position: absolute; top: 60px; right: 18px; width: 70px; height: 82px; border: 1px solid var(--line); object-fit: cover; }
+.assessment-meta { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5px 10px; margin-top: 14px; padding: 10px; border-radius: 5px; background: #f4f8f6; }
+.assessment-meta span { color: var(--muted); font-size: 9px; }
+.assessment-meta strong { color: var(--ink); font-size: 10px; }
+.marks-entry-group { margin-top: 16px; }
+.marks-entry-group h3 { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 8px; color: var(--ink); font-size: 12px; }
+.marks-entry-group h3 small { color: var(--muted); font-size: 9px; font-weight: 400; }
+.marks-entry-group .data-table { font-size: 10px; }
+.marks-entry-group .data-table th, .marks-entry-group .data-table td { padding: 7px 6px; }
+.marks-entry-group .mark-input { width: 100%; min-width: 55px; padding: 6px; }
+.marks-entry-group .absent-check { white-space: nowrap; }
+.marksheet-preview-column { position: sticky; top: 12px; min-width: 0; }
+.preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.preview-heading h2 { margin: 0; color: var(--ink); font-family: "DM Sans", sans-serif; font-size: 14px; font-weight: 700; }
+.preview-heading p { margin: 2px 0 0; color: var(--muted); font-size: 9px; }
+.preview-heading .button { flex: 0 0 auto; }
+.live-preview-card { overflow: hidden; padding: 10px; border: 1px solid #e3eae7; border-radius: 8px; background: #e8efed; }
+.workspace-main .live-preview-card .marksheet-page { width: 100%; min-height: 0; margin: 0; padding: 18px; box-shadow: 0 2px 10px rgba(25, 46, 40, .08); }
+.live-preview-card .marksheet-school { grid-template-columns: 54px 1fr; gap: 8px; padding-bottom: 8px; }
+.live-preview-card .marksheet-logo { width: 50px; height: 50px; }
+.live-preview-card .marksheet-school-name h1 { font-size: 17px; }
+.live-preview-card .marksheet-school-name p { font-size: 7px; }
+.live-preview-card .marksheet-urdu { font-size: 12px; }
+.live-preview-card .marksheet-exam-heading { margin-top: 8px; padding: 7px 8px; font-size: 9px; }
+.live-preview-card .marksheet-student { gap: 8px; margin-block: 8px; padding: 7px; }
+.live-preview-card .student-photo { width: 52px; height: 62px; flex-basis: 52px; }
+.live-preview-card .marksheet-student-heading { margin-bottom: 5px; font-size: 8px; }
+.live-preview-card .marksheet-student-content { gap: 8px; }
+.live-preview-card .marksheet-student dl { gap: 5px 8px; }
+.live-preview-card .marksheet-student .student-name-field dd { font-size: 10px; }
+.live-preview-card .marksheet-student dt, .live-preview-card .marksheet-student dd { font-size: 9px; }
+.live-preview-card .marksheet-section-heading { margin: 8px 0 4px; font-size: 12px; }
+.live-preview-card .marksheet-table { font-size: 8px; }
+.live-preview-card .marksheet-table th, .live-preview-card .marksheet-table td { padding: 4px; }
+.live-preview-card .marksheet-summary { gap: 4px; margin-top: 8px; }
+.live-preview-card .marksheet-summary > div { min-height: 38px; gap: 3px; padding: 5px; }
+.live-preview-card .marksheet-summary span { font-size: 7px; }
+.live-preview-card .marksheet-summary strong { font-size: 8px; }
+.live-preview-card .marksheet-footer { margin-top: 14px; }
+.live-preview-card .marksheet-qr img { width: 48px; height: 48px; }
+.preview-note { margin: 7px 2px 0; color: var(--muted); font-size: 9px; }
+.preview-empty { display: grid; min-height: 180px; place-items: center; }
+.marksheet-page .bilingual-urdu { color: #455d53; }
+.data-table .bilingual-pair, .marksheet-table .bilingual-pair { width: 100%; }
+
+.portal-hero { padding: 48px 0 38px; border-bottom: 1px solid var(--line); background: #f1f3ec; }
+.portal-hero h1 { margin: 10px 0; font-size: clamp(36px, 5vw, 52px); }
+.portal-hero p { max-width: 670px; margin: 0; color: var(--muted); }
+.dashboard-hero { padding-block: 34px; }
+.dashboard-heading, .results-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.dashboard-heading h1 { margin-bottom: 8px; }
+.portal-section { padding-block: 42px 70px; }
+.stat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+.stat-card { display: flex; min-height: 135px; flex-direction: column; justify-content: center; padding: 18px; border: 1px solid var(--line); border-top: 3px solid var(--green); background: white; }
+.stat-card > span { color: var(--muted); font-size: 12px; font-weight: 600; }
+.stat-card strong { margin-block: 5px; color: var(--green-dark); font-family: "Playfair Display", Georgia, serif; font-size: 37px; line-height: 1; }
+.stat-card small { color: var(--muted); font-size: 10px; }
+.stat-pass { border-top-color: #378158; }.stat-fail { border-top-color: #af5145; }
+.management-panel, .results-panel, .public-result { padding: 25px; border: 1px solid var(--line); background: white; }
+.dashboard-content { display: grid; gap: 22px; }
+.management-panel h2, .results-panel h2, .public-result h2 { margin: 7px 0 14px; font-size: 30px; }
+.management-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.management-links a { display: flex; min-height: 78px; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 14px; border: 1px solid var(--line); color: var(--green-dark); font-size: 13px; font-weight: 700; }
+.management-links a:hover { border-color: var(--green); background: #f4f7f2; }
+.management-links a span { color: var(--muted); font-size: 10px; font-weight: 500; }
+.management-sections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.management-sections a { justify-content: flex-start; }
+.management-sections a span { line-height: 1.5; }
+.management-page { display: grid; gap: 20px; }
+.management-form { width: min(100%, 900px); }
+.management-search { grid-template-columns: 1fr auto; align-items: end; }
+.management-search label { grid-column: 1 / -1; }
+.management-search input { min-width: 180px; padding: 11px 12px; border: 1px solid #d4dbd3; border-radius: 3px; font: inherit; font-size: 13px; }
+.subject-config { margin-block: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.subject-config h3 { margin: 0 0 6px; color: var(--green-dark); font-size: 18px; }
+.subject-config-row { display: grid; grid-template-columns: 2fr 1fr 1fr .7fr .7fr; align-items: end; gap: 10px; margin-block: 10px; padding: 12px; border: 1px solid var(--line); }
+.delete-record-form { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+.exam-filter { display: grid; gap: 6px; min-width: min(330px, 100%); }
+.exam-filter label, .form-field label { color: var(--ink); font-size: 12px; font-weight: 700; }
+.exam-filter select, .portal-form input, .portal-form select, .portal-form textarea { width: 100%; padding: 11px 12px; border: 1px solid #d4dbd3; border-radius: 3px; color: var(--ink); background: white; font: inherit; font-size: 13px; }
+.exam-filter select:focus, .portal-form input:focus, .portal-form select:focus, .portal-form textarea:focus { border-color: var(--green); outline: 2px solid rgba(36, 92, 72, .14); }
+.results-heading { align-items: end; margin-bottom: 20px; }
+.results-heading h2 { margin-bottom: 0; }
+.table-wrap { width: 100%; overflow-x: auto; }
+.data-table, .marksheet-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.data-table th, .data-table td, .marksheet-table th, .marksheet-table td { padding: 10px 11px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.data-table th, .marksheet-table th { color: var(--green-dark); background: #f3f5ef; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.data-table td small, .data-table th small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 400; }
+.data-table td a { color: var(--green); font-weight: 700; }
+.status-pill { display: inline-block; padding: 3px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+.status-pass { color: #24623e; background: #e5f3e9; }
+.status-fail { color: #913c32; background: #fae9e6; }
+.status-incomplete { color: #71571b; background: #fff2ce; }
+.dashboard-buttons { flex-wrap: wrap; margin-top: 18px; }
+.button-outline { border: 1px solid var(--green); color: var(--green); background: transparent; }
+.button-outline:hover { color: white; background: var(--green); }
+.button-danger { color: white; background: #a33b31; }
+.button-danger:hover { background: #832e27; }
+.empty-state { padding: 18px; border: 1px dashed #bdc9bf; color: var(--muted); font-size: 13px; }
+.empty-state a { color: var(--green); font-weight: 700; }
+.portal-form { width: min(100%, 510px); padding: 25px; border: 1px solid var(--line); background: white; }
+.portal-form .form-field { margin-bottom: 15px; }
+.portal-form .form-field label { display: block; margin-bottom: 6px; }
+.portal-form .form-field small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+.portal-form .button { margin-top: 4px; }
+.portal-form .form-errors, .form-errors { margin-block: 0 15px; color: #a33b31; font-size: 12px; }
+.portal-form .field-error { margin-top: 5px; color: #a33b31; font-size: 11px; }
+.portal-form ul.errorlist { margin: 5px 0; padding-left: 18px; color: #a33b31; font-size: 11px; }
+.muted-copy { color: var(--muted); font-size: 12px; }
+.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.tool-grid .management-panel { min-height: 260px; }
+.tool-grid .button-row { flex-wrap: wrap; margin-block: 20px; }
+.tool-grid .text-link { margin-top: 10px; }
+.restore-warning { border-color: #ecd7bc; }
+.restore-warning > p { color: #7c4b28; font-size: 12px; }
+.restore-warning .eyebrow { color: #a33b31; }
+.search-form { margin-bottom: 24px; }
+.public-result { max-width: 780px; margin-top: 24px; }
+.public-result > p { color: var(--muted); font-size: 13px; }
+.result-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 19px 0; }
+.result-summary > div { display: grid; gap: 5px; padding: 13px; background: #f3f5ef; }
+.result-summary span { color: var(--muted); font-size: 10px; }
+.result-summary strong { color: var(--green-dark); font-size: 14px; }
+.verification-card { border-top: 4px solid var(--green); }
+.marks-grid-wrap { border: 1px solid var(--line); }
+.marks-grid { min-width: 720px; }
+.marks-grid th, .marks-grid td { border-right: 1px solid var(--line); }
+.marks-grid th { min-width: 125px; }
+.marks-grid th:first-child { min-width: 180px; }
+.mark-cell { min-width: 130px; }
+.mark-input { width: 92px; padding: 7px; border: 1px solid #d4dbd3; border-radius: 3px; font: inherit; }
+.student-marks-form { margin-top: 18px; }
+.absent-check { display: flex; align-items: center; gap: 4px; margin-top: 6px; color: var(--muted); font-size: 10px; }
+.absent-check input { accent-color: var(--green); }
+.marksheet-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; padding-block: 20px; }
+.marksheet-page { position: relative; isolation: isolate; width: min(100%, 210mm); min-height: 280mm; margin: 0 auto 24px; padding: 12mm; border: 1px solid #d5dacd; border-top: 5px solid var(--marksheet-accent, var(--green)); background: linear-gradient(160deg, #fffdf8 0, white 30%); box-shadow: 0 12px 36px rgba(25, 46, 40, .12); }
+.marksheet-page::before { position: absolute; z-index: -1; inset: 7px; border: 1px solid rgba(199, 168, 106, .48); content: ""; pointer-events: none; }
+.marksheet-school { display: grid; grid-template-columns: 86px minmax(0, 1fr); align-items: center; gap: 18px; padding: 6px 8px 16px; border-bottom: 3px double var(--marksheet-accent, var(--green)); text-align: center; }
+.marksheet-logo { width: 80px; height: 80px; padding: 2px; border: 2px solid var(--gold); border-radius: 50%; background: white; object-fit: contain; box-shadow: 0 0 0 4px rgba(199, 168, 106, .13); }
+.marksheet-urdu { display: block; margin-bottom: 3px; color: #a34032; font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif; font-size: 18px; line-height: 2; }
+.marksheet-school-name h1 { margin: 0 0 5px; color: var(--marksheet-accent, var(--green-dark)); font-family: "Playfair Display", Georgia, serif; font-size: 27px; letter-spacing: -.025em; }
+.marksheet-school-name p { margin: 2px 0; color: var(--muted); font-size: 9px; }
+.marksheet-exam-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding: 10px 14px; border-left: 4px solid var(--gold); border-radius: 2px; color: white; background: var(--marksheet-accent, var(--green)); font-size: 11px; }
+.marksheet-exam-heading .bilingual-urdu { color: #f3e8c9; }
+.marksheet-exam-title { display: grid; gap: 1px; }
+.marksheet-exam-title > span { color: #e8d8ae; font-size: 8px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.marksheet-exam-title > strong { font-family: "Playfair Display", Georgia, serif; font-size: 16px; }
+.marksheet-student { display: block; margin-block: 14px; padding: 10px 12px 12px; border: 1px solid #dce4dc; border-left: 3px solid var(--marksheet-accent, var(--green)); background: linear-gradient(110deg, #f3f6f0, #fffdfa); }
+.marksheet-student-heading { margin: 0 0 8px; color: var(--marksheet-accent, var(--green-dark)); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.marksheet-student-content { display: flex; align-items: stretch; gap: 12px; }
+.student-photo { width: 82px; height: 98px; flex: 0 0 82px; align-self: center; padding: 3px; border: 1px solid #d6c392; background: white; object-fit: cover; box-shadow: 0 2px 6px rgba(25, 46, 40, .1); }
+.marksheet-student dl { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.marksheet-student dl > div { min-width: 0; padding: 6px 8px; border: 1px solid #e2e8e1; border-radius: 2px; background: rgba(255, 255, 255, .84); }
+.marksheet-student dt { color: #68766d; font-size: 9px; font-weight: 700; letter-spacing: .02em; }
+.marksheet-student dd { margin: 2px 0 0; color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.marksheet-student .student-name-field { grid-column: 1 / -1; padding: 7px 10px; border-color: #c9ddce; border-left: 3px solid var(--marksheet-accent, var(--green)); background: #eaf3ed; }
+.marksheet-student .student-name-field dt { color: var(--marksheet-accent, var(--green-dark)); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.marksheet-student .student-name-field dd { margin-top: 2px; color: var(--marksheet-accent, var(--green-dark)); font-size: 17px; line-height: 1.25; }
+.marksheet-section-heading { margin: 12px 0 6px; color: var(--green-dark); font-family: "Playfair Display", Georgia, serif; font-size: 16px; }
+.marksheet-table { font-size: 10px; }
+.marksheet-table th, .marksheet-table td { padding: 8px 9px; }
+.marksheet-table th { color: white; background: var(--marksheet-accent, var(--green)); }
+.marksheet-table th .bilingual-urdu { color: #f3e8c9; }
+.marksheet-table tbody tr:nth-child(even) { background: #f7f8f4; }
+.marksheet-table tbody td:first-child { color: var(--green-dark); font-weight: 700; }
+.marksheet-table tbody td:nth-child(4) { color: var(--green-dark); font-weight: 700; }
+.marksheet-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+.marksheet-summary > div { display: grid; align-content: start; gap: 4px; min-height: 54px; padding: 8px; border: 1px solid #e1e6dd; border-top: 2px solid var(--gold); background: #f7f8f4; }
+.marksheet-summary span { color: var(--muted); font-size: 8px; }
+.marksheet-summary strong { color: var(--green-dark); font-size: 11px; overflow-wrap: anywhere; }
+.marksheet-summary .marksheet-outcome { border-color: #b7d4c2; border-top-color: var(--green); background: #eaf3ed; }
+.marksheet-summary .outcome-fail { border-color: #e5c7c2; border-top-color: #a33b31; background: #fbefed; }
+.marksheet-summary .outcome-incomplete, .marksheet-summary .outcome-pending { border-color: #ead9ae; border-top-color: #b58b3e; background: #fbf6e8; }
+.marksheet-footer { display: grid; grid-template-columns: 1fr 100px 1fr; align-items: end; gap: 18px; margin-top: 30px; }
+.signature { min-height: 38px; padding-top: 23px; border-top: 1px solid #7c847e; color: #59645d; font-size: 9px; font-weight: 600; text-align: center; }
+.marksheet-qr { display: grid; justify-items: center; gap: 4px; color: var(--muted); font-size: 8px; text-align: center; }
+.marksheet-qr img { width: 67px; height: 67px; }
+
+@media (max-width: 1100px) {
+    .marksheet-workspace { grid-template-columns: 1fr; }
+    .marksheet-preview-column { position: static; }
+    .live-preview-card { max-width: 760px; margin-inline: auto; }
+}
+
+@media (max-width: 760px) {
+    .workspace-topbar { padding-inline: 14px; }
+    .workspace-account { gap: 8px; }
+    .workspace-private { display: none; }
+    .workspace-layout { grid-template-columns: 1fr; }
+    .workspace-sidebar { position: static; height: auto; padding: 10px 14px; border-right: 0; border-bottom: 1px solid #e2e9e6; }
+    .workspace-label, .workspace-data-note { display: none; }
+    .workspace-nav { display: flex; gap: 4px; overflow-x: auto; }
+    .workspace-nav .workspace-link { min-height: 38px; flex: 0 0 auto; white-space: nowrap; }
+    .bilingual-english { overflow-wrap: anywhere; }
+    .bilingual-urdu { max-width: 100%; overflow-wrap: anywhere; }
+    .student-details-panel { padding-right: 18px !important; }
+    .editor-student-photo { position: static; width: 56px; height: 66px; margin-top: 12px; }
+    .marks-entry-group h3 { align-items: flex-start; flex-direction: column; }
+    .preview-heading { align-items: flex-start; flex-direction: column; }
+    .portal-hero { padding-block: 35px 28px; }
+    .portal-section { padding-block: 26px 48px; }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .management-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .management-sections { grid-template-columns: 1fr; }
+    .tool-grid { grid-template-columns: 1fr; }
+    .results-heading, .dashboard-heading { align-items: flex-start; flex-direction: column; }
+    .exam-filter { width: 100%; }
+    .management-search { grid-template-columns: 1fr; }
+    .management-search label { grid-column: auto; }
+    .subject-config-row { grid-template-columns: 1fr 1fr; }
+    .result-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .marksheet-page { min-height: auto; padding: 24px 18px; }
+    .marksheet-page::before { inset: 5px; }
+    .marksheet-school { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 4px 2px 12px; }
+    .marksheet-logo { width: 56px; height: 56px; }
+    .marksheet-school-name h1 { font-size: 19px; }
+    .marksheet-urdu { font-size: 14px; }
+    .marksheet-exam-heading { align-items: flex-start; flex-direction: column; }
+    .marksheet-student-content { align-items: flex-start; gap: 9px; }
+    .marksheet-student dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .marksheet-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .marksheet-footer { grid-template-columns: 1fr 72px 1fr; gap: 8px; }
+    .marksheet-qr img { width: 58px; height: 58px; }
+}
+
+@media print {
+    @page { size: A4; margin: 8mm; }
+    body { min-width: 0; color: #111; background: white; }
+    .site-header, .site-footer, .no-print, .message-list { display: none !important; }
+    .container { width: 100%; max-width: none; }
+    .marksheet-page { width: 100%; min-height: 0; margin: 0; padding: 8mm; border: 1px solid #d5dacd; border-top: 4px solid var(--marksheet-accent, var(--green)); box-shadow: none; break-after: page; page-break-after: always; }
+    .marksheet-page::before { inset: 5px; }
+    .marksheet-page:last-of-type { break-after: auto; page-break-after: auto; }
+    .marksheet-table, .marksheet-student, .marksheet-summary, .marksheet-footer { break-inside: avoid; page-break-inside: avoid; }
+    .marksheet-exam-heading, .marksheet-table th, .marksheet-summary .marksheet-outcome { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

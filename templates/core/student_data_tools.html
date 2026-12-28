@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Student data tools{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<section class="portal-hero"><div class="container"><span class="eyebrow eyebrow-green">Roster management</span><h1>Student data tools</h1><p>Import an existing roster or export student records for your school.</p></div></section>
+<section class="container portal-section tool-grid">
+    <article class="management-panel"><span class="eyebrow eyebrow-green">Import</span><h2>Upload a roster</h2><p class="muted-copy">CSV and Excel workbooks are supported. Classes, sections, and academic sessions must exist before importing.</p>
+        <form method="post" enctype="multipart/form-data" class="portal-form">
+            {% csrf_token %}
+            {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% if field.errors %}<div class="field-error">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+            <button class="button button-dark" type="submit">Import students</button>
+        </form>
+        <p class="muted-copy">Required columns: <code>{% for column in student_columns %}{{ column }}{% if not forloop.last %}, {% endif %}{% endfor %}</code></p>
+    </article>
+    <article class="management-panel"><span class="eyebrow eyebrow-green">Export</span><h2>Download student records</h2><p class="muted-copy">Export active students with their enrollment, class, section, session, and guardian details.</p>
+        <div class="button-row"><a class="button button-dark" href="{% url 'student_export' %}?format=csv">Download CSV</a><a class="button button-outline" href="{% url 'student_export' %}?format=xlsx">Download Excel</a></div>
+        <a class="text-link" href="{% url 'staff_manage' 'students' %}">Manage student records →</a>
+    </article>
+</section>
+{% endblock %}

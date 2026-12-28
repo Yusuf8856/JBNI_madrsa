@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Marksheet · {{ result.student.full_name }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<div class="container marksheet-actions no-print">
+    <a class="button button-outline" href="{% url 'results_dashboard' %}">Back to dashboard</a>
+    <a class="button button-dark" href="{% url 'marksheet_pdf' examination.pk result.student.pk %}">Download PDF</a>
+    <button class="button button-outline" type="button" onclick="window.print()">Print marksheet</button>
+</div>
+{% include "core/_marksheet_card.html" with examination=examination result=result school=school %}
+{% endblock %}

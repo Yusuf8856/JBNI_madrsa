@@ -1,0 +1,88 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Create marksheet · {{ student.full_name }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block extra_js %}{% if preview %}<script src="{% static 'core/marksheet-preview.js' %}" defer></script>{% endif %}{% endblock %}
+{% block content %}
+<section class="portal-hero"><div class="container"><span class="eyebrow eyebrow-green">Create marksheet</span><h1>{{ student.full_name }}</h1><p>Enrollment {{ student.admission_number }} · Class {{ student.school_section.school_class }} · Section {{ student.school_section.name }} · Roll {{ student.roll_number }}</p></div></section>
+<section class="container portal-section">
+    <div class="marksheet-workspace">
+        <div class="marksheet-editor-column">
+            <article class="management-panel student-details-panel">
+                <div class="editor-panel-heading"><span class="editor-icon" aria-hidden="true">◉</span><div><h2>Student details</h2><p>Personal and enrollment information</p></div></div>
+                <dl class="student-details-grid">
+                    <div><dt>Student name</dt><dd>{{ student.full_name }}</dd></div>
+                    <div><dt>Enrollment no.</dt><dd>{{ student.admission_number }}</dd></div>
+                    <div><dt>Father's name</dt><dd>{{ student.father_name }}</dd></div>
+                    <div><dt>Mother's name</dt><dd>{{ student.mother_name|default:"—" }}</dd></div>
+                    <div><dt>Date of birth</dt><dd>{{ student.date_of_birth|date:"d-m-Y" }}</dd></div>
+                    <div><dt>Grade / Class</dt><dd>{{ student.school_section.school_class }}</dd></div>
+                    <div><dt>Section</dt><dd>{{ student.school_section.name }}</dd></div>
+                    <div><dt>Roll no.</dt><dd>{{ student.roll_number }}</dd></div>
+                </dl>
+                {% if student.photo %}<img class="editor-student-photo" src="{{ student.photo.url }}" alt="{{ student.full_name }}">{% endif %}
+            </article>
+            <article class="management-panel marks-entry-panel">
+                <div class="editor-panel-heading"><span class="editor-icon" aria-hidden="true">▦</span><div><h2>Assessment details</h2><p>Examination and subject marks</p></div></div>
+                <form method="get" class="exam-filter">
+                    <label for="student-marks-exam">Examination</label>
+                    <select id="student-marks-exam" name="examination" onchange="this.form.submit()">
+                        {% for examination in examinations %}<option value="{{ examination.pk }}" {% if selected_exam.pk == examination.pk %}selected{% endif %}>{{ examination.name }} · {{ examination.academic_session }}</option>{% endfor %}
+                    </select>
+                </form>
+                {% if selected_exam %}
+                    <div class="assessment-meta"><span>Assessment</span><strong>{{ selected_exam.name }}</strong><span>Academic session</span><strong>{{ selected_exam.academic_session }}</strong><span>Report date</span><strong>{{ selected_exam.examination_date|date:"d-m-Y"|default:"Not set" }}</strong></div>
+                    {% if examination_subjects %}
+                        <form method="post" class="student-marks-form">
+                            {% csrf_token %}<input type="hidden" name="examination" value="{{ selected_exam.pk }}">
+                            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+                            {% regroup examination_subjects by category as subject_groups %}
+                            {% for group in subject_groups %}
+                                <section class="marks-entry-group">
+                                    <h3>{% if group.grouper == "scholastic" %}Scholastic marks{% else %}Co-scholastic marks{% endif %}<small>{% if group.grouper == "scholastic" %}Included in the overall result{% else %}Graded separately from the overall result{% endif %}</small></h3>
+                                    <div class="table-wrap"><table class="data-table">
+                                        <thead><tr><th>Subject / activity</th><th>Max</th><th>Pass</th><th>Score</th><th>Grade</th></tr></thead>
+                                        <tbody>
+                                            {% for row in form.grid_rows %}
+                                                {% for cell in row.cells %}
+                                                    {% if cell.examination_subject.category == group.grouper %}
+                                                        <tr>
+                                                            <td><strong>{{ cell.examination_subject.subject.name }}</strong></td>
+                                                            <td>{{ cell.examination_subject.maximum_marks }}</td>
+                                                            <td>{{ cell.examination_subject.passing_marks }}</td>
+                                                            <td>{{ cell.mark }}{% if cell.mark.errors %}<div class="field-error">{{ cell.mark.errors }}</div>{% endif %}</td>
+                                                            <td><label class="absent-check">{{ cell.absent }} Absent</label></td>
+                                                        </tr>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            {% endfor %}
+                                        </tbody>
+                                    </table></div>
+                                </section>
+                            {% endfor %}
+                            <div class="button-row dashboard-buttons"><button class="button button-dark" type="submit">Save student report</button><a class="button button-outline" href="{% url 'results_dashboard' %}">Back to dashboard</a></div>
+                        </form>
+                    {% else %}
+                        <p class="empty-state">Add subjects and their maximum and passing marks to this examination first.</p>
+                    {% endif %}
+                {% else %}
+                    <p class="empty-state">No examinations have been set up for this student's class and session.</p>
+                {% endif %}
+            </article>
+        </div>
+        <aside class="marksheet-preview-column">
+            <div class="preview-heading"><div><h2>Live preview</h2><p>A4 · Portrait · Updates as you enter marks</p></div>{% if selected_exam %}<a class="button button-dark" href="{% url 'marksheet_preview' selected_exam.pk student.pk %}">Print / Save PDF</a>{% endif %}</div>
+            {% if preview %}
+                <div class="live-preview-card">{% include "core/_marksheet_card.html" with examination=preview.examination result=preview.result school=preview.school hide_verification_qr=True %}</div>
+                <div class="preview-rules" hidden>
+                    {% for rule in grade_rules %}<span data-grade-minimum="{{ rule.minimum_percentage }}" data-grade-value="{{ rule.grade }}"></span>{% endfor %}
+                    {% for rule in division_rules %}<span data-division-minimum="{{ rule.minimum_percentage }}" data-division-value="{{ rule.name }}"></span>{% endfor %}
+                </div>
+                <p class="preview-note">Grades, class rank, and the verification link are finalized when you save the report.</p>
+            {% else %}
+                <div class="empty-state preview-empty">Choose an examination to see its marksheet preview.</div>
+            {% endif %}
+        </aside>
+    </div>
+</section>
+{% endblock %}

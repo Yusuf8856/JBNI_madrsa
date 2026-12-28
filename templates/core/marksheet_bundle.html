@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Class marksheets · {{ examination.name }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<div class="container marksheet-actions no-print">
+    <a class="button button-outline" href="{% url 'results_dashboard' %}">Back to dashboard</a>
+    <a class="button button-dark" href="{% url 'class_marksheets_pdf' examination.pk %}">Download all PDFs</a>
+    <button class="button button-outline" type="button" onclick="window.print()">Print class marksheets</button>
+</div>
+{% for sheet in mark_sheets %}
+    {% include "core/_marksheet_card.html" with examination=sheet.examination result=sheet.result school=sheet.school %}
+{% empty %}
+    <section class="container portal-section"><p class="empty-state">There are no students enrolled in this examination.</p></section>
+{% endfor %}
+{% endblock %}

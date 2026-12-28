@@ -1,0 +1,60 @@
+{% load static %}
+<article class="marksheet-page" style="--marksheet-accent: {{ school.marksheet_accent }};">
+    <header class="marksheet-school">
+        {% if school.logo %}<img class="marksheet-logo" src="{{ school.logo.url }}" alt="{{ school.name }} logo">{% else %}<img class="marksheet-logo" src="{% static 'core/madarsa-logo.png' %}" alt="{{ school.name }} logo">{% endif %}
+        <div class="marksheet-school-name">
+            {% if school.urdu_name %}<span lang="ur" dir="rtl" class="marksheet-urdu">{{ school.urdu_name }}</span>{% endif %}
+            <h1>{{ school.name }}</h1>
+            <p>{{ school.address }} · Phone: {{ school.phone }}{% if school.email %} · {{ school.email }}{% endif %}</p>
+            {% if school.registration_number or school.udise_code %}<p>{% if school.registration_number %}Registration no. {{ school.registration_number }}{% endif %}{% if school.udise_code %} · U-DISE {{ school.udise_code }}{% endif %}</p>{% endif %}
+        </div>
+    </header>
+    <div class="marksheet-exam-heading">
+        <div class="marksheet-exam-title"><span>Examination result</span><strong>{{ examination.name }}</strong></div>
+        <span>{{ examination.school_class }} · Academic session {{ examination.academic_session }}</span>
+    </div>
+    <section class="marksheet-student">
+        <h2 class="marksheet-student-heading">Student information</h2>
+        <div class="marksheet-student-content">
+            {% if result.student.photo %}<img class="student-photo" src="{{ result.student.photo.url }}" alt="{{ result.student.full_name }}">{% endif %}
+            <dl>
+                <div class="student-name-field"><dt>Student name</dt><dd>{{ result.student.full_name }}</dd></div>
+                <div><dt>Enrollment number</dt><dd>{{ result.student.admission_number }}</dd></div>
+                <div><dt>Roll number</dt><dd>{{ result.student.roll_number }}</dd></div>
+                <div><dt>Class / section</dt><dd>{{ examination.school_class }} / {{ result.student.school_section.name }}</dd></div>
+                <div><dt>Father's name</dt><dd>{{ result.student.father_name }}</dd></div>
+                <div><dt>Mother's name</dt><dd>{{ result.student.mother_name|default:"—" }}</dd></div>
+                <div><dt>Date of birth</dt><dd>{{ result.student.date_of_birth|date:"d M Y" }}</dd></div>
+            </dl>
+        </div>
+    </section>
+    {% if result.scholastic_rows %}
+        <h2 class="marksheet-section-heading">Scholastic assessment</h2>
+        <div class="table-wrap"><table class="marksheet-table">
+            <thead><tr><th>Subject</th><th>Maximum marks</th><th>Passing marks</th><th>Marks obtained</th><th>Grade</th><th>Status</th></tr></thead>
+            <tbody>{% for row in result.scholastic_rows %}<tr><td>{{ row.examination_subject.subject.name }}</td><td>{{ row.examination_subject.maximum_marks|floatformat:2 }}</td><td>{{ row.examination_subject.passing_marks|floatformat:2 }}</td><td><span data-preview-mark="{{ result.student.pk }}_{{ row.examination_subject.pk }}" data-preview-category="scholastic" data-preview-maximum="{{ row.examination_subject.maximum_marks }}" data-preview-passing="{{ row.examination_subject.passing_marks }}">{% if row.mark.is_absent %}Absent{% elif row.mark %}{{ row.obtained|floatformat:2 }}{% else %}—{% endif %}</span></td><td><span data-preview-subject-grade="{{ result.student.pk }}_{{ row.examination_subject.pk }}">{{ row.grade }}</span></td><td><span data-preview-subject-status="{{ result.student.pk }}_{{ row.examination_subject.pk }}">{% if not row.mark %}Pending{% elif row.passed %}Pass{% else %}Fail{% endif %}</span></td></tr>{% endfor %}</tbody>
+        </table></div>
+    {% endif %}
+    {% if result.co_scholastic_rows %}
+        <h2 class="marksheet-section-heading">Co-scholastic assessment</h2>
+        <div class="table-wrap"><table class="marksheet-table">
+            <thead><tr><th>Subject</th><th>Maximum marks</th><th>Marks obtained</th><th>Grade</th><th>Remarks</th></tr></thead>
+            <tbody>{% for row in result.co_scholastic_rows %}<tr><td>{{ row.examination_subject.subject.name }}</td><td>{{ row.examination_subject.maximum_marks|floatformat:2 }}</td><td><span data-preview-mark="{{ result.student.pk }}_{{ row.examination_subject.pk }}" data-preview-category="co-scholastic" data-preview-maximum="{{ row.examination_subject.maximum_marks }}">{% if row.mark.is_absent %}Absent{% elif row.mark %}{{ row.obtained|floatformat:2 }}{% else %}—{% endif %}</span></td><td><span data-preview-subject-grade="{{ result.student.pk }}_{{ row.examination_subject.pk }}">{{ row.grade }}</span></td><td>{{ row.mark.remarks|default:"—" }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+    {% endif %}
+    <section class="marksheet-summary">
+        <div><span>Marks obtained</span><strong data-preview-total>{{ result.total_obtained|floatformat:2 }} / {{ result.total_maximum|floatformat:2 }}</strong></div>
+        <div><span>Percentage</span><strong data-preview-percentage>{{ result.percentage|floatformat:2 }}%</strong></div>
+        <div><span>Overall grade</span><strong data-preview-grade>{{ result.grade }}</strong></div>
+        <div class="marksheet-outcome outcome-{{ result.status|lower }}"><span>Result</span><strong data-preview-status>{{ result.status }}</strong></div>
+        <div><span>Division</span><strong data-preview-division>{{ result.division }}</strong></div>
+        <div><span>Class rank</span><strong>{{ result.class_rank|default:"—" }}</strong></div>
+        <div><span>Attendance</span><strong>{% if result.attendance != None %}{{ result.attendance|floatformat:2 }}%{% else %}—{% endif %}</strong></div>
+        <div><span>Remarks</span><strong>{{ result.remarks }}</strong></div>
+    </section>
+    <footer class="marksheet-footer">
+        <div class="signature">Class teacher</div>
+        {% if hide_verification_qr %}<div class="marksheet-qr"><span>Preview · not saved</span></div>{% else %}<div class="marksheet-qr"><img src="{{ result.qr_data_uri }}" alt="QR code to verify this result"><span>Scan to verify result</span></div>{% endif %}
+        <div class="signature">Examination controller</div>
+    </footer>
+</article>

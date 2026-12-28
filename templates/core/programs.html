@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+{% block title %}Courses & departments{% endblock %}
+{% block content %}
+<section class="page-hero program-page-hero">
+    <div class="container">
+        <span class="eyebrow eyebrow-green">Learning at our madarsa</span>
+        <h1>Courses &amp; departments</h1>
+        <p>Explore the learning paths available at Jamiatul-Banat Noorul Islam. Contact the school for guidance on levels and enrollment.</p>
+    </div>
+</section>
+<section class="section-pad department-section">
+    <div class="container">
+        <div class="department-grid program-catalog-grid">
+            {% for program in programs %}
+                <article class="department-card">
+                    <span class="department-index">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+                    <span class="department-mark" aria-hidden="true">✦</span>
+                    <h3>{{ program.name }}</h3>
+                    <p>{{ program.description }}</p>
+                    {% if program.duration %}<span class="department-meta">{{ program.duration }}</span>{% endif %}
+                </article>
+            {% empty %}
+                <p class="empty-state">Program information is being prepared. Please contact us for current offerings.</p>
+            {% endfor %}
+        </div>
+        <div class="department-foot"><span>For course levels and admissions guidance, our team is happy to help.</span><a class="text-link" href="{% url 'contact' %}">Get in touch <span aria-hidden="true">→</span></a></div>
+    </div>
+</section>
+<section class="home-admissions">
+    <div class="container home-admissions-inner">
+        <div><span class="eyebrow">Have a question?</span><h2>We can help you choose the next step.</h2><p>Speak with our team about program options and enrollment.</p></div>
+        <div class="home-admissions-actions"><a class="button button-light" href="{% url 'admissions' %}">Admissions guide <span aria-hidden="true">→</span></a><a class="home-results-link" href="{% url 'contact' %}">Contact the school <span aria-hidden="true">↗</span></a></div>
+    </div>
+</section>
+{% endblock %}

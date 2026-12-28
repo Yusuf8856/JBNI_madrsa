@@ -1,0 +1,86 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Results dashboard{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<section class="portal-hero dashboard-hero">
+    <div class="container dashboard-heading">
+        <div><span class="eyebrow eyebrow-green">Results workspace</span><h1>Examination results</h1><p>Manage student marksheets and review examination performance.</p></div>
+        <div class="button-row">
+            <a class="button button-dark" href="{% url 'class_marks_entry' %}{% if selected_exam %}?examination={{ selected_exam.pk }}{% endif %}">＋ Create marksheet</a>
+            <a class="button button-outline" href="{% url 'staff_manage' 'students' %}">Student records</a>
+        </div>
+    </div>
+</section>
+<section class="container portal-section dashboard-content">
+    <div class="stat-grid">
+        <article class="stat-card"><span>Active students</span><strong>{{ total_students }}</strong><small>Across all sessions</small></article>
+        <article class="stat-card"><span>Classes</span><strong>{{ total_classes }}</strong><small>Configured classes</small></article>
+        <article class="stat-card"><span>Examinations</span><strong>{{ total_examinations }}</strong><small>Configured exams</small></article>
+        <article class="stat-card stat-pass"><span>Passed</span><strong>{{ passed_students }}</strong><small>{% if selected_exam %}{{ selected_exam.name }}{% else %}Selected exam{% endif %}</small></article>
+        <article class="stat-card stat-fail"><span>Failed</span><strong>{{ failed_students }}</strong><small>{% if selected_exam %}{{ selected_exam.name }}{% else %}Selected exam{% endif %}</small></article>
+    </div>
+
+    <div class="management-panel">
+        <div>
+            <span class="eyebrow eyebrow-green">Quick actions</span>
+            <h2>School setup</h2>
+            <a class="text-link" href="{% url 'staff_management_home' %}">Open all management forms →</a>
+        </div>
+        <div class="management-links">
+            <a href="{% url 'staff_manage' 'programs' %}">Programs &amp; departments <span>Manage public courses →</span></a>
+            <a href="{% url 'staff_manage' 'students' %}">Students <span>Manage records →</span></a>
+            <a href="{% url 'staff_manage' 'classes' %}">Classes <span>Manage class levels →</span></a>
+            <a href="{% url 'staff_manage' 'sections' %}">Sections <span>Organize class sections →</span></a>
+            <a href="{% url 'staff_manage' 'sessions' %}">Academic sessions <span>Manage school years →</span></a>
+            <a href="{% url 'staff_manage' 'subjects' %}">Subjects <span>Set subject types →</span></a>
+            <a href="{% url 'staff_manage' 'examinations' %}">Examinations <span>Configure exams →</span></a>
+            <a href="{% url 'class_marks_entry' %}{% if selected_exam %}?examination={{ selected_exam.pk }}{% endif %}">Enter marks <span>Open class marksheet →</span></a>
+            <a href="{% url 'student_data_tools' %}">Student data tools <span>Import or export →</span></a>
+            <a href="{% url 'staff_manage' 'attendance' %}">Attendance <span>Record session attendance →</span></a>
+            <a href="{% url 'staff_manage' 'grades' %}">Grade bands <span>Configure result grades →</span></a>
+            <a href="{% url 'staff_manage' 'divisions' %}">Division bands <span>Configure result divisions →</span></a>
+            <a href="{% url 'staff_manage' 'school-settings' %}">School settings <span>Branding &amp; codes →</span></a>
+            {% if request.user.is_superuser %}<a href="{% url 'database_backup_restore' %}">Database backup <span>Superuser tools →</span></a>{% endif %}
+        </div>
+    </div>
+
+    <div class="results-panel">
+        <div class="results-heading">
+            <div><span class="eyebrow eyebrow-green">Performance</span><h2>Examination results</h2></div>
+            <form method="get" class="exam-filter">
+                <label for="dashboard-exam">Examination</label>
+                <select id="dashboard-exam" name="examination" onchange="this.form.submit()">
+                    {% for examination in examinations %}<option value="{{ examination.pk }}" {% if selected_exam.pk == examination.pk %}selected{% endif %}>{{ examination.name }} · {{ examination.school_class }} · {{ examination.academic_session }}</option>{% endfor %}
+                </select>
+            </form>
+        </div>
+        {% if selected_exam %}
+            <div class="table-wrap"><table class="data-table">
+                <thead><tr><th>Student</th><th>Roll</th><th>Marks</th><th>Percent</th><th>Grade</th><th>Result</th><th>Rank</th><th>Actions</th></tr></thead>
+                <tbody>
+                    {% for result in results %}
+                        <tr>
+                            <td><strong>{{ result.student.full_name }}</strong><small>{{ result.student.admission_number }}</small></td>
+                            <td>{{ result.student.roll_number }}</td>
+                            <td>{{ result.total_obtained|floatformat:2 }} / {{ result.total_maximum|floatformat:2 }}</td>
+                            <td>{{ result.percentage|floatformat:2 }}%</td>
+                            <td>{{ result.grade }}</td>
+                            <td><span class="status-pill status-{{ result.status|lower }}">{{ result.status }}</span></td>
+                            <td>{{ result.class_rank|default:"—" }}</td>
+                            <td><a href="{% url 'student_marks_entry' result.student.pk %}?examination={{ selected_exam.pk }}">Edit marks</a><br><a href="{% url 'marksheet_preview' selected_exam.pk result.student.pk %}">Preview</a></td>
+                        </tr>
+                    {% empty %}<tr><td colspan="8" class="empty-state">No active students are enrolled in this class and session yet.</td></tr>{% endfor %}
+                </tbody>
+            </table></div>
+            <div class="button-row dashboard-buttons">
+                <a class="button button-dark" href="{% url 'class_marks_entry' %}?examination={{ selected_exam.pk }}">Enter class marks</a>
+                <a class="button button-outline" href="{% url 'class_marksheets_preview' selected_exam.pk %}">Preview class marksheets</a>
+                <a class="button button-outline" href="{% url 'class_marksheets_pdf' selected_exam.pk %}">Download class PDFs</a>
+            </div>
+        {% else %}
+            <p class="empty-state">Create an academic session, class, students, and examination to start managing results.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

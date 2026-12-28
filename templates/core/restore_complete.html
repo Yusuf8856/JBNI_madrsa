@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Restore complete{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<section class="container portal-section"><div class="management-panel"><span class="eyebrow eyebrow-green">Restore complete</span><h1>Database restored</h1><p>Your database was restored from the backup. Sign in again with an account contained in that backup.</p><a class="button button-dark" href="{% url 'staff_login' %}">Sign in</a></div></section>
+{% endblock %}

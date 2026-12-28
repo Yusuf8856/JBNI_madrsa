@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Database backup and restore{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/results.css' %}">{% endblock %}
+{% block content %}
+<section class="portal-hero"><div class="container"><span class="eyebrow eyebrow-green">Superuser tools</span><h1>Database backup &amp; restore</h1><p>Keep a secure copy of your school and results data.</p></div></section>
+<section class="container portal-section tool-grid">
+    <article class="management-panel"><span class="eyebrow eyebrow-green">Backup</span><h2>Download a database backup</h2><p class="muted-copy">The JSON backup includes school records, marks, settings, and user accounts. Store it in a secure location.</p><a class="button button-dark" href="{% url 'database_backup_download' %}">Download backup</a></article>
+    <article class="management-panel restore-warning"><span class="eyebrow">Replace database</span><h2>Restore from a backup</h2><p><strong>Warning:</strong> Restoring replaces all current database records, including accounts and sessions. You will need to sign in again using an account from the backup.</p>
+        <form method="post" enctype="multipart/form-data" class="portal-form">
+            {% csrf_token %}
+            {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% if field.errors %}<div class="field-error">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+            <button class="button button-danger" type="submit">Replace database from backup</button>
+        </form>
+    </article>
+</section>
+{% endblock %}
