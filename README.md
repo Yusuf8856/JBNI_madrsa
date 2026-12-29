@@ -18,9 +18,6 @@ python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
-
-admin
-User@123I
 ```
 
 Open:
@@ -44,7 +41,7 @@ Create staff accounts in Django administration and grant only the model permissi
 5. Use the staff forms to record attendance and manage grade/division bands and school branding.
 6. Review the calculated totals, grades, pass/fail results, class ranks, attendance, and remarks. Publish the examination in its staff form when results are ready.
 7. Preview or download an individual or whole-class A4 marksheet. The print view includes a verification QR code and teacher/controller signature spaces.
-   Staff result pages, result searches, and verification pages show English alongside a local Urdu-script transliteration. Transliteration is approximate, not a translation, and student data is not sent to an external service.
+   Marksheet previews show English alongside a local Urdu-script transliteration. Transliteration is approximate, not a translation, and student data is not sent to an external service.
 
 School records can be managed from the staff dashboard without using Django administration. Use Django administration for creating staff accounts and other superuser-level maintenance.
 
@@ -70,6 +67,18 @@ Superusers can download a JSON database backup and restore it from the **Databas
 python manage.py test
 ```
 
-## Deployment notes
+## Render test deployment
 
-Before exposing the application publicly, set a private `DJANGO_SECRET_KEY`, set `DJANGO_DEBUG=false`, and set `DJANGO_ALLOWED_HOSTS` to the deployment hostnames. Configure HTTPS, production static/media serving, and secure backups. Do not commit `db.sqlite3`, uploaded media, or production secrets.
+The root `render.yaml` Blueprint creates a new Render PostgreSQL database with no school records, plus a free web service. Database migrations add the built-in grade, division, and reference-program defaults. To deploy:
+
+1. Push the project to GitHub.
+2. In Render, choose **New → Blueprint**, connect the repository, and apply the Blueprint.
+3. Wait for the build and deploy to finish, then open the generated `onrender.com` address.
+4. In the web service's Shell, run `python manage.py createsuperuser` to create the first staff administrator.
+5. Sign in at `/staff/login/` and add the school's records.
+
+This free configuration is for testing only. Render's free PostgreSQL database expires 30 days after creation, and the free web service spins down when idle. Uploaded photos and logos are not served by this production setup and would not persist across restarts or redeploys. Do not upload images or enter real student data until switching to durable database and media storage. The new database is separate from the local `db.sqlite3`; local data is not changed or uploaded.
+
+Render sets `DJANGO_SECRET_KEY` and the generated hostname through the Blueprint. `DJANGO_DEBUG=false` is set for deployment, and static assets are collected and served by WhiteNoise. For a production deployment, use persistent PostgreSQL, durable media storage, and regular backups.
+
+Never commit `db.sqlite3`, uploaded media, or production secrets. Create staff credentials interactively with `createsuperuser`; do not reuse sample credentials.

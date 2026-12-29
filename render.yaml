@@ -1,0 +1,26 @@
+databases:
+  - name: jbni-madarsa-test-db
+    plan: free
+    databaseName: madarsa
+    user: madarsa
+    region: singapore
+
+services:
+  - type: web
+    name: jbni-madarsa-test
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: jbni-madarsa-test-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
